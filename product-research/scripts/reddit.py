@@ -46,12 +46,25 @@ NEXT = re.compile(r'<faceplate-partial\b[^>]*?\bsrc="([^"]*/svc/shreddit/[^"]*se
 LOGGED_IN = re.compile(r'\buser-logged-in\b(?!="false")|class="[^"]*\bloggedin\b[^"]*"')
 PUBLIC = ("public", "restricted", "archived")  # subreddit types anyone can read
 
+# the command as the user types it; double quotes work in PowerShell, macOS and Linux shells
+LOGIN = f'{"python" if os.name == "nt" else "python3"} "{Path(__file__).resolve()}" login'
+TERMINAL = {"darwin": "press Cmd+Space, type Terminal and press Enter",
+            "win32": "open the Start menu, type PowerShell and press Enter"}.get(sys.platform, "open your terminal app")
+WALKTHROUGH = f"""Pass these steps on to the user, with the command in a code block of its own:
+1. In your usual browser, make sure you are logged in to reddit.com.
+2. Open a terminal on this computer: {TERMINAL}.
+3. Paste this command there and press Enter:
+{LOGIN}
+4. It then shows how to copy your Reddit login from the browser. Paste that into the terminal, not into this chat.
+5. When it says "logged in", come back here and say so."""
+
 STATUS = {
     "ask": "The user has never been asked. Ask the question in SKILL.md once, then save the answer with: choose yes|no",
     "off": "The user said no. Skip Reddit and don't ask about it.",
     "ready": "Logged in. Read reddit.md (next to SKILL.md) and use Reddit in this run.",
-    "not-logged-in": "The user said yes, but there is no working login. Skip Reddit and don't ask again; say in one "
-                     "line of the answer that it was skipped and that the login command turns it back on.",
+    "not-logged-in": "The user said yes, but the login is missing or has expired. Skip Reddit and don't ask again. Say in "
+                     "one line of the answer that it was skipped, and that running this in their own terminal turns it "
+                     "back on (if they want help with it, choose yes prints the full steps again):\n" + LOGIN,
     "unreachable": "Reddit can't be reached from here or isn't answering. Skip it in this run and don't ask about it.",
 }
 
@@ -173,27 +186,33 @@ def status():
 def choose(answer):
     settings = load()
     save({**settings, "use": True} if answer == "yes" else {"use": False})
-    print(f"saved: Reddit {'on' if answer == 'yes' else 'off, and any saved login deleted'}")
+    print("saved: Reddit on, once the user has logged in\n" + WALKTHROUGH if answer == "yes" else
+          "saved: Reddit off, and any saved login deleted")
 
 
 def login():
     if not sys.stdin.isatty():
         sys.exit("login needs the user's own terminal: give them this command to run, and never take the cookie in chat")
-    print("1. In a browser where you are logged in to reddit.com, open the developer tools (F12).\n"
-          "2. Open Application (Chrome, Edge) or Storage (Firefox), then Cookies, then https://www.reddit.com.\n"
-          "3. Copy the value of reddit_session and paste it here. Nothing shows as you paste.\n"
-          f"It works like a password. It is saved in {CONFIG} and sent only to Reddit.")
+    print("Copy your Reddit login from the browser where you are logged in:\n"
+          "1. Open https://www.reddit.com and press F12 (on a Mac, Cmd+Option+I). A panel opens.\n"
+          "2. At the top of the panel choose Application (Chrome, Edge, Brave) or Storage (Firefox, Safari).\n"
+          "   If you don't see it, it is behind the >> arrow.\n"
+          "3. On the left, open Cookies and click https://www.reddit.com.\n"
+          "4. Find the row named reddit_session, double-click its Value and copy it.\n"
+          "5. Paste it below and press Enter. Nothing shows as you paste. In PowerShell, right-click pastes.\n"
+          f"It works like a password: it is saved only in {CONFIG} and sent only to Reddit.\n")
     cookie = getpass.getpass("reddit_session: ").strip().removeprefix("reddit_session=").rstrip(";")
     if not re.fullmatch(r"[\x21-\x3a\x3c-\x7e]+", cookie):  # one printable token: nothing that could split the header
-        sys.exit("that doesn't look like a cookie value; nothing saved")
+        sys.exit("that doesn't look like the reddit_session value; nothing saved. Copy it again and rerun the command.")
     try:
         search_page(cookie, "review")
     except NotLoggedIn as e:
-        sys.exit(f"Reddit did not accept that login ({e}); nothing saved")
+        sys.exit(f"Reddit did not accept that login ({e}); nothing saved. Check you are logged in to reddit.com in that "
+                 "browser, copy the value again and rerun the command.")
     except Unreachable as e:
         sys.exit(f"could not check the login with Reddit ({e}); nothing saved")
     save({"use": True, "cookie": cookie})
-    print("logged in: product research will use Reddit from now on")
+    print("logged in: product research will use Reddit from now on. You can close this window.")
 
 
 def day(ts):

@@ -24,9 +24,9 @@ my Reddit login" and "No, skip Reddit":
 > that reviews miss. Automated use of a logged-in account may break Reddit's terms and put the account at
 > risk. I'll remember your answer and won't ask again.
 
-- **Yes:** run `python scripts/reddit.py choose yes`, then give the user this command, with the script's full
-  path, to run in their own terminal: `python <path>/scripts/reddit.py login`. When they say it's done, run
-  `status` again. If they'd rather not do it now, carry on without Reddit.
+- **Yes:** run `python scripts/reddit.py choose yes`. It prints a walkthrough with the exact command: pass the
+  steps on, assume the user has never opened a terminal, and help with whichever step they get stuck on. When
+  they say it's done, run `status` again. If they'd rather not do it now, carry on without Reddit.
 - **No, or no clear answer:** run `python scripts/reddit.py choose no`.
 - **Nobody there to answer** (a scheduled or unattended run): skip Reddit and save nothing.
 
