@@ -92,7 +92,7 @@ The table below is a set of starting points and worked examples, not the list of
 find better ones for the category in front of you, and classify each with section 1. Ways to find them:
 
 - look first for the dedicated site where informed users rate this category: a ratings database, an
-  enthusiast forum, a specialist subreddit (most hobbies and many product categories have one);
+  enthusiast forum (most hobbies and many product categories have one);
 - in owner and trade forums, count independent owners and check who is a dealer, since dealers are
   conflicted;
 - search for the category plus "owner survey", "reliability survey", "independent test" or "how we test";
@@ -108,6 +108,7 @@ supply measurements. Notes give the one-line reason, so the same reasoning appli
 | | Which? (UK) | clean | Buys nearly all it tests, refuses freebies, funded mainly by member subscriptions; retailer commissions and post-review logo licensing are incidental. Its "First Look" verdicts precede lab testing, so weight them lower. |
 | | CHOICE (Australia) | clean | Buys from retailers or via mystery shoppers, no advertising, member-funded; affiliate links and Recommended-logo fees are incidental. |
 | | Wirecutter (NYT) | mixed | Funded largely by affiliate commissions; requests samples from makers. |
+| | Reddit | clean | Specialist subreddits are owner communities, but Reddit refuses automated fetching: don't query it, and don't count a blog's summary of it. |
 | | Government recall and complaint databases: CPSC recalls and SaferProducts.gov (US), NHTSA recalls and complaints (US vehicles), EU Safety Gate | not tiered: facts | Check every finalist. |
 | Music | Rate Your Music | clean | User ratings, subscriber-supported, no label tie found. Funding mix isn't fully published; recheck if that changes. |
 | Film and TV | Letterboxd | clean | User ratings; studios buy ad space but don't control ratings. |
@@ -141,8 +142,8 @@ supply measurements. Notes give the one-line reason, so the same reasoning appli
 | | Trustpilot, G2, Capterra | conflicted | See section 2. |
 
 Category with no source above (toys, cheap general goods): large-count retailer and marketplace ratings
-are usually the best evidence there is, and often reachable only second-hand. Add an owner forum or
-subreddit for failure themes and a member-funded tester's report if one exists; say plainly if none does.
+are usually the best evidence there is, and often reachable only second-hand. Add an owner
+forum for failure themes and a member-funded tester's report if one exists; say plainly if none does.
 
 ## 4. Reading a rating properly
 
