@@ -10,6 +10,29 @@ A good run ends with a pick the user can act on today (name, price, where to buy
 nothing to gain from the sale, and a saved report that shows the evidence. Ask little, confirm once, research
 in proportion to the purchase, answer short.
 
+## Before the first step: Reddit, asked once
+
+Run `python scripts/reddit.py status` (next to this file; Python 3, `python3` on some systems). It prints one
+word and what to do. Only `ask` involves the user, and it appears once ever: the answer is saved outside the
+skill folder, so later runs and skill updates keep it. Never raise Reddit on any other word, except the one
+line `not-logged-in` calls for.
+
+On `ask`, put this as its own question (it doesn't count toward step 2's limit), with the options "Yes, use
+my Reddit login" and "No, skip Reddit":
+
+> Should product research read Reddit through your own Reddit account? It finds long-term owner complaints
+> that reviews miss. Automated use of a logged-in account may break Reddit's terms and put the account at
+> risk. I'll remember your answer and won't ask again.
+
+- **Yes:** run `python scripts/reddit.py choose yes`, then give the user this command, with the script's full
+  path, to run in their own terminal: `python <path>/scripts/reddit.py login`. When they say it's done, run
+  `status` again. If they'd rather not do it now, carry on without Reddit.
+- **No, or no clear answer:** run `python scripts/reddit.py choose no`.
+- **Nobody there to answer** (a scheduled or unattended run): skip Reddit and save nothing.
+
+The login is a password in all but name. Never ask for it in chat, never read or print the file it is saved
+in, and never run `login` yourself. If the user later asks to turn Reddit on or off, run `choose` again.
+
 ## 1. Read the request
 
 Take the product or category, the budget, and any constraints from the invocation. Never re-ask something
@@ -58,8 +81,8 @@ published with their method. Tier every source before using any judgment from it
 Independence is half the rule; the other half is who is doing the rating.
 - **Dedicated communities first.** The best collective opinion comes from a site people visit in order to rate and
   discuss the category, because its raters tend to be informed and to have tried many: RateYourMusic for albums,
-  IMDb for films, and whatever the equivalent is here (a ratings database, an enthusiast forum).
-  A large pool there can carry a pick. So can a broad, consistent consensus among many independent
+  IMDb for films, and whatever the equivalent is here (a ratings database, an enthusiast forum, a specialist
+  subreddit). A large pool there can carry a pick. So can a broad, consistent consensus among many independent
   owners in such a community; a single thread or a few voices is only colour.
 - **General retailer ratings last.** Stars on a big store come from whoever happened to buy there. Use them when
   the category has no dedicated community or tester, and to spot failure patterns, and say so when a pick leans
@@ -114,33 +137,18 @@ use helpers or subagents, give each one `sources.md` and require it to return ev
 Keep a running ledger (source, tier, sample size or method, what it says, link); it becomes the report's
 evidence table and its list of sources set aside.
 
-### Reading owner threads
+### Reddit
 
-Owner forums can overturn a pick, so read them before answering. In any thread you can open:
-
-- **A comment and its replies are one unit.** Never count a recommendation without reading what was
-  said in reply. The reply that matters is often a short one added a year or two later, by someone
-  who came back when theirs broke.
-- **Tally owners, not mentions.** For each finalist count first-hand owners for and against across
-  threads. "I've had mine for six years" is an owner. "I hear they're good", "just ordered it" and a
-  bare brand name are not; a week-old purchase says nothing about durability. Note the age at each
-  reported failure.
-- **Report the tally as it is**: "3 owners happy, 5 report failures at 2 to 5 years, across 8
-  threads". A mixed or negative tally goes in the answer, and a negative one from several independent
-  owners outweighs a tester's score on anything the tester didn't measure, such as how long it lasts.
-- **Silence is not support.** A finalist no thread mentions has no owner evidence from forums. Say so,
-  and say whether the pick stands on other clean evidence alone.
-
-Brand accounts, dealers and reviewers posting their own work are conflicted; one thread is colour. Put
-each thread in the ledger with forum, date, comment count and link.
-
-Reddit refuses automated access, so don't query it. A blog's summary of "what Reddit thinks" is not
-Reddit evidence.
+Follow what `status` printed in "Before the first step". On `ready`, read `reddit.md` (next to this file)
+and query Reddit for anything but a trivial purchase. On anything else, leave Reddit alone: no script, no
+web search or page fetch aimed at it, and no blog's summary of "what Reddit thinks", which is not Reddit.
+Owner forums then carry that part of the research.
 
 ### When a page won't open
 
 The best sources are the hardest to fetch: big retailers, community databases and member-only
-testers routinely refuse automated requests or sit behind a paywall. A tier belongs to whoever formed the
+testers routinely refuse automated requests or sit behind a paywall. (Reddit has its own rule: see
+Reddit above.) A tier belongs to whoever formed the
 judgment, not to the page you read it on, so a blocked source is not a lost one:
 
 - If the session has a real-browser tool, use it for the few pages that matter most.
